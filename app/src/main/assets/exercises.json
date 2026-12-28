@@ -1,0 +1,167 @@
+[
+  {
+    "id": "goblet-squat",
+    "name": "Sentadilla goblet",
+    "equipment": "Mancuerna",
+    "muscle": "Cuádriceps",
+    "steps": [
+      "De pie, sostén una mancuerna vertical pegada al pecho, con los pies al ancho de los hombros.",
+      "Baja llevando la cadera atrás y abajo, con el torso erguido y las rodillas en línea con los pies.",
+      "Sube empujando el suelo con todo el pie."
+    ]
+  },
+  {
+    "id": "dumbbell-romanian-deadlift",
+    "name": "Peso muerto rumano con mancuernas",
+    "equipment": "Mancuernas",
+    "muscle": "Isquiotibiales",
+    "steps": [
+      "De pie, con las mancuernas frente a los muslos y las rodillas ligeramente flexionadas.",
+      "Lleva la cadera hacia atrás con la espalda recta hasta sentir tensión detrás del muslo.",
+      "Regresa extendiendo la cadera, sin arquear la espalda baja."
+    ]
+  },
+  {
+    "id": "step-up",
+    "name": "Subida al banco",
+    "equipment": "Mancuernas y banco",
+    "muscle": "Cuádriceps",
+    "steps": [
+      "Apoya un pie completo sobre un banco estable.",
+      "Sube empujando con la pierna de arriba, sin impulsarte con la de abajo.",
+      "Baja controlando. Completa las repeticiones y cambia de pierna."
+    ]
+  },
+  {
+    "id": "standing-calf-raise",
+    "name": "Elevación de talones de pie",
+    "equipment": "Máquina o escalón",
+    "muscle": "Pantorrillas",
+    "steps": [
+      "Apoya la punta de los pies en el borde, con los talones libres.",
+      "Sube los talones todo lo que puedas y haz una pausa de un segundo.",
+      "Baja despacio hasta sentir el estiramiento."
+    ]
+  },
+  {
+    "id": "plank",
+    "name": "Plancha",
+    "equipment": "Peso corporal",
+    "muscle": "Core",
+    "steps": [
+      "Apoya los antebrazos con los codos debajo de los hombros.",
+      "Mantén una línea recta de la cabeza a los talones, con abdomen y glúteos activos.",
+      "Respira normal. Termina la serie si la cadera se cae."
+    ]
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": "Press de banca con mancuernas",
+    "equipment": "Mancuernas y banco",
+    "muscle": "Pecho",
+    "steps": [
+      "Acostado en el banco, sostén las mancuernas sobre el pecho con los brazos extendidos.",
+      "Baja hasta que los codos queden a la altura del banco o un poco más abajo.",
+      "Empuja hacia arriba sin despegar la espalda del banco."
+    ]
+  },
+  {
+    "id": "seated-row",
+    "name": "Remo sentado en polea",
+    "equipment": "Polea",
+    "muscle": "Espalda",
+    "steps": [
+      "Siéntate con el torso erguido y las rodillas ligeramente flexionadas.",
+      "Jala el agarre hacia el abdomen llevando los codos atrás.",
+      "Regresa despacio hasta extender los brazos, sin balancear el torso."
+    ]
+  },
+  {
+    "id": "standing-dumbbell-press",
+    "name": "Press de hombro de pie",
+    "equipment": "Mancuernas",
+    "muscle": "Hombros",
+    "steps": [
+      "De pie, coloca las mancuernas a la altura de los hombros.",
+      "Empuja hacia arriba hasta extender los brazos, con el abdomen firme.",
+      "Baja con control hasta los hombros."
+    ]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Jalón al pecho",
+    "equipment": "Polea",
+    "muscle": "Espalda",
+    "steps": [
+      "Toma la barra con las manos un poco más abiertas que los hombros.",
+      "Jala hacia la parte alta del pecho llevando los codos hacia abajo.",
+      "Regresa despacio hasta extender los brazos."
+    ]
+  },
+  {
+    "id": "dead-bug",
+    "name": "Dead bug",
+    "equipment": "Peso corporal",
+    "muscle": "Core",
+    "steps": [
+      "Boca arriba, con los brazos hacia el techo y las rodillas a 90 grados.",
+      "Extiende un brazo y la pierna contraria sin despegar la espalda baja del suelo.",
+      "Regresa y alterna. Cuenta las repeticiones por lado."
+    ]
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Sentadilla búlgara",
+    "equipment": "Mancuernas y banco",
+    "muscle": "Cuádriceps",
+    "steps": [
+      "De espaldas a un banco, apoya encima el empeine del pie de atrás.",
+      "Baja en vertical hasta que el muslo de adelante quede casi paralelo al suelo.",
+      "Sube empujando con el pie de adelante. Completa y cambia de pierna."
+    ]
+  },
+  {
+    "id": "single-leg-romanian-deadlift",
+    "name": "Peso muerto rumano a una pierna",
+    "equipment": "Mancuernas",
+    "muscle": "Isquiotibiales",
+    "steps": [
+      "De pie sobre una pierna, con la rodilla ligeramente flexionada.",
+      "Inclina el torso mientras la otra pierna se extiende hacia atrás, con la cadera nivelada.",
+      "Regresa apretando el glúteo. Completa y cambia de pierna."
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "name": "Empuje de cadera con barra",
+    "equipment": "Barra y banco",
+    "muscle": "Glúteos",
+    "steps": [
+      "Apoya la parte alta de la espalda en el banco y coloca la barra sobre la cadera.",
+      "Sube la cadera hasta alinear hombros, cadera y rodillas.",
+      "Haz una pausa de un segundo y baja con control."
+    ]
+  },
+  {
+    "id": "seated-calf-raise",
+    "name": "Elevación de talones sentado",
+    "equipment": "Máquina",
+    "muscle": "Pantorrillas",
+    "steps": [
+      "Siéntate con la punta de los pies en la plataforma y el peso sobre los muslos.",
+      "Sube los talones y haz una pausa de un segundo arriba.",
+      "Baja despacio hasta sentir el estiramiento."
+    ]
+  },
+  {
+    "id": "side-plank",
+    "name": "Plancha lateral",
+    "equipment": "Peso corporal",
+    "muscle": "Core",
+    "steps": [
+      "De lado, apoya el antebrazo con el codo debajo del hombro.",
+      "Levanta la cadera hasta formar una línea recta con el cuerpo.",
+      "Mantén el tiempo indicado y cambia de lado."
+    ]
+  }
+]
