@@ -1,5 +1,6 @@
 package com.fuerza.app.ui
 
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -17,6 +18,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.fuerza.app.R
+import com.fuerza.app.ui.chat.ChatRoute
 import com.fuerza.app.ui.exercise.ExerciseRoute
 import com.fuerza.app.ui.history.HistoryRoute
 import com.fuerza.app.ui.home.HomeRoute
@@ -24,6 +26,7 @@ import com.fuerza.app.ui.workout.WorkoutRoute
 
 private enum class Tab(val route: String, val label: String, val icon: Int) {
     HOME("home", "Hoy", R.drawable.ic_today),
+    CHAT("chat", "Asistente", R.drawable.ic_chat),
     HISTORY("history", "Historial", R.drawable.ic_history),
 }
 
@@ -55,10 +58,11 @@ fun FuerzaNavigation() {
             }
         },
     ) { padding ->
-        NavHost(nav, startDestination = Tab.HOME.route, modifier = Modifier.padding(padding)) {
+        NavHost(nav, startDestination = Tab.HOME.route, modifier = Modifier.padding(padding).consumeWindowInsets(padding)) {
             composable(Tab.HOME.route) {
                 HomeRoute(onOpenSession = { nav.navigate("session/$it") { launchSingleTop = true } })
             }
+            composable(Tab.CHAT.route) { ChatRoute() }
             composable(Tab.HISTORY.route) { HistoryRoute() }
             composable("session/{sessionId}", listOf(navArgument("sessionId") { type = NavType.LongType })) {
                 WorkoutRoute(

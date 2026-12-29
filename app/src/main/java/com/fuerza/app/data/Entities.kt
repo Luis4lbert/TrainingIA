@@ -96,3 +96,16 @@ data class RunningPhaseEntity(
     val cycle: RunCycle,
     val week: WeekType,
 )
+
+enum class PlanState { PENDING, APPLIED, REJECTED }
+
+/** [plan] es la rutina propuesta en JSON; nulo si el mensaje no propone cambios. */
+@Entity(tableName = "chat_message")
+data class ChatMessageEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val fromUser: Boolean,
+    val text: String,
+    val createdAt: Long,
+    val plan: String? = null,
+    val planState: PlanState? = null,
+)

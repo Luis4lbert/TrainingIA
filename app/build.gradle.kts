@@ -17,8 +17,8 @@ android {
         applicationId = "com.fuerza.app"
         minSdk = 28
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
     buildFeatures { compose = true }
     compileOptions {
@@ -42,6 +42,8 @@ dependencies {
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     implementation(libs.serialization.json)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.coroutines)
     ksp(libs.hilt.compiler)
     ksp(libs.room.compiler)
     debugImplementation(libs.compose.tooling)
@@ -50,6 +52,7 @@ dependencies {
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test)
     testImplementation(libs.junit)
+    testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)

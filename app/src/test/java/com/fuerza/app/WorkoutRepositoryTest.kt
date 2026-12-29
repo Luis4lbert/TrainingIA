@@ -47,11 +47,12 @@ class WorkoutRepositoryTest {
     }
 
     @Test
-    fun `cada ejercicio de la rutina tiene ficha e ilustracion`() {
+    fun `cada ejercicio del catalogo tiene ficha e ilustracion`() {
         val catalog = ExerciseCatalog(context)
-        initialRoutine.days.flatMap { it.items }.forEach { item ->
-            assertTrue(catalog.require(item.exerciseId).steps.isNotEmpty())
-            val frames = context.assets.open("art/${item.exerciseId}.txt").bufferedReader().readLines()
+        initialRoutine.days.flatMap { it.items }.forEach { catalog.require(it.exerciseId) }
+        catalog.all.forEach { item ->
+            assertTrue(item.steps.isNotEmpty())
+            val frames = context.assets.open("art/${item.id}.txt").bufferedReader().readLines()
             assertEquals(2, frames.count { it.startsWith("M", ignoreCase = true) })
         }
     }

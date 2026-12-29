@@ -15,6 +15,8 @@ class ExerciseCatalog @Inject constructor(@ApplicationContext private val contex
         Json.decodeFromString<List<Exercise>>(text).associateBy { it.id }
     }
 
+    val all: Collection<Exercise> get() = byId.values
+
     fun find(id: String): Exercise? = byId[id]
 
     fun require(id: String): Exercise = byId[id] ?: error("Ejercicio fuera del catálogo: $id")

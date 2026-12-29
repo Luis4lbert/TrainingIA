@@ -23,7 +23,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 /** Ejercicios que se sostienen: su dibujo no se anima. */
-private val holds = setOf("plank", "side-plank")
+private val holds = setOf("plank", "side-plank", "copenhagen-plank")
 
 @HiltViewModel
 class ExerciseViewModel @Inject constructor(savedState: SavedStateHandle, catalog: ExerciseCatalog) : ViewModel() {

@@ -9,6 +9,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fuerza.app.data.ExerciseCatalog
 import com.fuerza.app.data.FuerzaDatabase
 import com.fuerza.app.data.MIGRATION_1_2
+import com.fuerza.app.data.MIGRATION_2_3
 import com.fuerza.app.data.WorkoutRepository
 import com.fuerza.app.data.initialRoutine
 import java.io.File
@@ -52,10 +53,10 @@ class MigrationTest {
     }
 
     @Test
-    fun `pasar de la version 1 a la 2 conserva el historial`() = runBlocking {
+    fun `pasar de la version 1 a la actual conserva el historial`() = runBlocking {
         createVersion1()
         val db = Room.databaseBuilder(context, FuerzaDatabase::class.java, "migration.db")
-            .addMigrations(MIGRATION_1_2).build()
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
         val repository = WorkoutRepository(db, ExerciseCatalog(context))
         repository.ensureSeeded()
 

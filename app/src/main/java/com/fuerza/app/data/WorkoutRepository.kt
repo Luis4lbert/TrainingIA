@@ -49,16 +49,27 @@ class WorkoutRepository @Inject constructor(
     suspend fun savePhase(phase: RunningPhase) =
         dao.savePhase(RunningPhaseEntity(cycle = phase.cycle, week = phase.week))
 
-    /** Carga [initialRoutine] una sola vez. Reemplaza a la rutina activa y conserva su historial. */
+    /** Carga [initialRoutine] una sola vez. */
     suspend fun ensureSeeded() = db.withTransaction {
         if (dao.routineCount(initialRoutine.name) > 0) return@withTransaction
         // Un entrenamiento en curso de la rutina anterior ya no se podría retomar.
         dao.openSessionNow()?.let {
             if (dao.setCount(it.id) > 0) dao.finishSession(it.id, now()) else dao.discardSession(it.id)
         }
+        activate(initialRoutine)
+    }
+
+    /** Cambia la rutina activa y conserva el historial. Devuelve false si hay un entrenamiento en curso. */
+    suspend fun replaceRoutine(routine: RoutineSeed): Boolean = db.withTransaction {
+        if (dao.openSessionNow() != null) return@withTransaction false
+        activate(routine)
+        true
+    }
+
+    private suspend fun activate(routine: RoutineSeed) {
         dao.deactivateRoutines()
-        val routineId = dao.insertRoutine(RoutineEntity(name = initialRoutine.name, createdAt = now(), active = true))
-        initialRoutine.days.forEachIndexed { dayIndex, day ->
+        val routineId = dao.insertRoutine(RoutineEntity(name = routine.name, createdAt = now(), active = true))
+        routine.days.forEachIndexed { dayIndex, day ->
             val dayId = dao.insertDay(
                 WorkoutDayEntity(routineId = routineId, position = dayIndex, name = day.name, focus = day.focus),
             )
@@ -74,6 +85,9 @@ class WorkoutRepository @Inject constructor(
             )
         }
     }
+
+    /** Ejercicios de un día, en el orden de la rutina. */
+    suspend fun exercises(dayId: Long): List<RoutineExerciseEntity> = dao.exercises(dayId)
 
     /** Devuelve el entrenamiento en curso o empieza uno nuevo con la etapa actual. */
     suspend fun startOrResume(dayId: Long): Long = db.withTransaction {

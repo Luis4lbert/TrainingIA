@@ -240,5 +240,159 @@
       "Jala llevando los codos hacia atrás, sin despegar el pecho.",
       "Regresa despacio hasta extender los brazos."
     ]
+  },
+  {
+    "id": "reverse-lunge",
+    "name": "Zancada hacia atrás",
+    "equipment": "Peso corporal",
+    "muscle": "Cuádriceps y glúteos",
+    "steps": [
+      "De pie, da un paso largo hacia atrás.",
+      "Baja hasta que ambas rodillas queden cerca de 90 grados, con el torso erguido.",
+      "Empuja con el pie de adelante para volver. Completa y cambia de pierna."
+    ]
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Puente de glúteos",
+    "equipment": "Peso corporal",
+    "muscle": "Glúteos",
+    "steps": [
+      "Boca arriba, con las rodillas flexionadas y los pies apoyados.",
+      "Sube la cadera hasta alinear hombros, cadera y rodillas.",
+      "Haz una pausa de un segundo y baja con control."
+    ]
+  },
+  {
+    "id": "single-leg-glute-bridge",
+    "name": "Puente de glúteos a una pierna",
+    "equipment": "Peso corporal",
+    "muscle": "Glúteos",
+    "steps": [
+      "Boca arriba, apoya un pie y extiende la otra pierna.",
+      "Sube la cadera sin que se incline hacia un lado.",
+      "Baja con control. Completa y cambia de pierna."
+    ]
+  },
+  {
+    "id": "lying-leg-curl",
+    "name": "Curl femoral acostado",
+    "equipment": "Máquina",
+    "muscle": "Isquiotibiales",
+    "steps": [
+      "Boca abajo, coloca el rodillo justo arriba de los talones.",
+      "Flexiona las rodillas sin despegar la cadera del banco.",
+      "Regresa despacio hasta casi extender las piernas."
+    ]
+  },
+  {
+    "id": "leg-extension",
+    "name": "Extensión de piernas",
+    "equipment": "Máquina",
+    "muscle": "Cuádriceps",
+    "steps": [
+      "Siéntate con las rodillas alineadas al eje de la máquina.",
+      "Extiende las piernas y haz una pausa breve arriba.",
+      "Baja despacio sin dejar caer el peso."
+    ]
+  },
+  {
+    "id": "hip-abduction-machine",
+    "name": "Abducción de cadera en máquina",
+    "equipment": "Máquina",
+    "muscle": "Glúteo medio",
+    "steps": [
+      "Siéntate con la espalda apoyada y las almohadillas por fuera de las rodillas.",
+      "Separa las piernas de forma controlada.",
+      "Regresa despacio sin que choquen las placas."
+    ]
+  },
+  {
+    "id": "pallof-press",
+    "name": "Press Pallof",
+    "equipment": "Polea o banda",
+    "muscle": "Core",
+    "steps": [
+      "De lado a la polea, sostén el agarre frente al pecho.",
+      "Extiende los brazos sin dejar que el torso gire.",
+      "Haz una pausa, regresa y completa antes de cambiar de lado."
+    ]
+  },
+  {
+    "id": "bird-dog",
+    "name": "Bird dog",
+    "equipment": "Peso corporal",
+    "muscle": "Core",
+    "steps": [
+      "En cuatro apoyos, con las manos debajo de los hombros.",
+      "Extiende un brazo y la pierna contraria sin arquear la espalda.",
+      "Haz una pausa, regresa y alterna."
+    ]
+  },
+  {
+    "id": "copenhagen-plank",
+    "name": "Plancha Copenhague",
+    "equipment": "Banco",
+    "muscle": "Aductores",
+    "steps": [
+      "De lado, apoya la pierna de arriba sobre un banco y el antebrazo en el suelo.",
+      "Sube la cadera hasta formar una línea recta.",
+      "Mantén el tiempo indicado y cambia de lado."
+    ]
+  },
+  {
+    "id": "push-up",
+    "name": "Lagartija",
+    "equipment": "Peso corporal",
+    "muscle": "Pecho",
+    "steps": [
+      "Apoya las manos un poco más abiertas que los hombros.",
+      "Baja con el cuerpo en línea recta hasta acercar el pecho al suelo.",
+      "Empuja hasta extender los brazos."
+    ]
+  },
+  {
+    "id": "assisted-pull-up",
+    "name": "Dominada asistida",
+    "equipment": "Máquina",
+    "muscle": "Espalda",
+    "steps": [
+      "Toma la barra y apoya las rodillas en la plataforma.",
+      "Sube llevando los codos hacia abajo hasta pasar la barbilla.",
+      "Baja despacio hasta extender los brazos."
+    ]
+  },
+  {
+    "id": "face-pull",
+    "name": "Face pull",
+    "equipment": "Polea",
+    "muscle": "Hombros",
+    "steps": [
+      "Coloca la cuerda a la altura de la cara.",
+      "Jala hacia la frente separando las manos y con los codos altos.",
+      "Regresa despacio sin encoger los hombros."
+    ]
+  },
+  {
+    "id": "single-leg-calf-raise",
+    "name": "Elevación de talón a una pierna",
+    "equipment": "Peso corporal",
+    "muscle": "Pantorrillas",
+    "steps": [
+      "Apoya la punta de un pie en un escalón y sujétate para no perder el equilibrio.",
+      "Sube el talón todo lo que puedas y haz una pausa.",
+      "Baja despacio. Completa y cambia de pierna."
+    ]
+  },
+  {
+    "id": "nordic-hamstring-curl",
+    "name": "Curl nórdico",
+    "equipment": "Peso corporal",
+    "muscle": "Isquiotibiales",
+    "steps": [
+      "De rodillas, fija los tobillos con un apoyo firme.",
+      "Inclina el cuerpo hacia adelante lo más lento posible, sin doblar la cadera.",
+      "Frena con las manos y empújate para volver."
+    ]
   }
 ]
