@@ -2,17 +2,16 @@
 
 App Android de entrenamiento de fuerza para corredores, de uso personal.
 
-## Qué hace la versión 0.1
+## Qué hace la versión 0.2
 
-- Muestra una rutina de tres días y sugiere el que toca.
+- Muestra una rutina de tres días y sugiere el que sigue.
 - Ilustra cada ejercicio y explica cómo se hace.
 - Permite marcar cada serie o el ejercicio completo, con peso y repeticiones.
 - Retoma un entrenamiento sin terminar y guarda el historial.
 - Ajusta las series según la semana del plan de carrera: carga, descarga, taper o carrera.
 
-La rutina incluida es un ejemplo. Está en
-`app/src/main/java/com/fuerza/app/data/SampleRoutine.kt` y solo se carga cuando la
-base de datos está vacía.
+La rutina actual está en
+`app/src/main/java/com/fuerza/app/data/InitialRoutine.kt` y se carga una sola vez.
 
 Siguientes etapas: Garmin Connect, chat con ChatGPT y renovación del plan.
 

@@ -24,7 +24,7 @@
   {
     "id": "step-up",
     "name": "Subida al banco",
-    "equipment": "Mancuernas y banco",
+    "equipment": "Banco o plataforma",
     "muscle": "Cuádriceps",
     "steps": [
       "Apoya un pie completo sobre un banco estable.",
@@ -45,7 +45,7 @@
   },
   {
     "id": "plank",
-    "name": "Plancha",
+    "name": "Plancha frontal",
     "equipment": "Peso corporal",
     "muscle": "Core",
     "steps": [
@@ -162,6 +162,83 @@
       "De lado, apoya el antebrazo con el codo debajo del hombro.",
       "Levanta la cadera hasta formar una línea recta con el cuerpo.",
       "Mantén el tiempo indicado y cambia de lado."
+    ]
+  },
+  {
+    "id": "leg-press",
+    "name": "Leg press",
+    "equipment": "Máquina",
+    "muscle": "Cuádriceps y glúteos",
+    "steps": [
+      "Siéntate con la espalda y la pelvis apoyadas, y los pies al ancho de los hombros en la plataforma.",
+      "Baja flexionando las rodillas en línea con los pies, sin despegar la pelvis.",
+      "Empuja con todo el pie, sin bloquear las rodillas al final."
+    ]
+  },
+  {
+    "id": "machine-chest-press",
+    "name": "Press de pecho en máquina",
+    "equipment": "Máquina",
+    "muscle": "Pecho",
+    "steps": [
+      "Ajusta el asiento para que los agarres queden a la altura del pecho.",
+      "Empuja hacia adelante con la espalda apoyada, sin bloquear los codos.",
+      "Regresa despacio hasta sentir el estiramiento en el pecho."
+    ]
+  },
+  {
+    "id": "incline-dumbbell-press",
+    "name": "Press inclinado con mancuernas",
+    "equipment": "Mancuernas y banco",
+    "muscle": "Pecho",
+    "steps": [
+      "Acostado en un banco inclinado, sostén las mancuernas sobre la parte alta del pecho.",
+      "Baja con control hasta que queden a los lados del pecho.",
+      "Empuja hacia arriba sin despegar la espalda del banco."
+    ]
+  },
+  {
+    "id": "seated-leg-curl",
+    "name": "Curl femoral sentado",
+    "equipment": "Máquina",
+    "muscle": "Isquiotibiales",
+    "steps": [
+      "Alinea las rodillas con el eje de la máquina y apoya el rodillo sobre los tobillos.",
+      "Flexiona las rodillas llevando los talones hacia abajo y atrás.",
+      "Regresa despacio sin dejar caer el peso."
+    ]
+  },
+  {
+    "id": "lateral-raise",
+    "name": "Elevaciones laterales",
+    "equipment": "Mancuernas",
+    "muscle": "Hombros",
+    "steps": [
+      "De pie, con las mancuernas a los lados y los codos ligeramente flexionados.",
+      "Sube los brazos hacia los lados hasta la altura de los hombros.",
+      "Baja despacio, sin impulsarte con el cuerpo."
+    ]
+  },
+  {
+    "id": "suitcase-carry",
+    "name": "Suitcase carry",
+    "equipment": "Mancuerna",
+    "muscle": "Core",
+    "steps": [
+      "Toma una mancuerna con una sola mano. El dibujo muestra dos, pero aquí se usa solo una.",
+      "Camina con pasos cortos y el tronco recto, sin inclinarte hacia el peso.",
+      "Completa la distancia y cambia de mano."
+    ]
+  },
+  {
+    "id": "chest-supported-row",
+    "name": "Remo con pecho apoyado",
+    "equipment": "Máquina",
+    "muscle": "Espalda",
+    "steps": [
+      "Apoya el pecho en el respaldo y toma los agarres con los brazos extendidos.",
+      "Jala llevando los codos hacia atrás, sin despegar el pecho.",
+      "Regresa despacio hasta extender los brazos."
     ]
   }
 ]

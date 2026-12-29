@@ -147,7 +147,7 @@ private fun ExerciseCard(
     }
     var reps by rememberSaveable(item.routineExerciseId) { mutableIntStateOf(item.lastReps ?: item.targetMin) }
     val weight = halfKilos / 2.0
-    val repStep = if (item.unit == TargetUnit.SECONDS) 5 else 1
+    val repStep = if (item.unit == TargetUnit.REPS) 1 else 5
 
     val container =
         if (item.isDone) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow
@@ -163,7 +163,7 @@ private fun ExerciseCard(
                     Column {
                         Text(item.exercise.name, style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "${item.sets} × ${item.targetText} · descanso ${item.restSeconds} s",
+                            listOfNotNull("${item.sets} × ${item.targetText}", item.restText?.let { "descanso $it" }).joinToString(" · "),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -180,13 +180,18 @@ private fun ExerciseCard(
                     modifier = Modifier.semantics { contentDescription = "Completar ${item.exercise.name}" },
                 )
             }
+            if (item.note.isNotEmpty()) Text(item.note, style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Stepper("Peso", if (halfKilos % 2 == 0) "${halfKilos / 2} kg" else "$weight kg", Modifier.weight(1f)) {
                     halfKilos = (halfKilos + it * 5).coerceIn(0, 1_000)
                 }
                 Stepper(
-                    if (item.unit == TargetUnit.SECONDS) "Tiempo" else "Repeticiones",
-                    if (item.unit == TargetUnit.SECONDS) "$reps s" else "$reps",
+                    when (item.unit) {
+                        TargetUnit.REPS -> "Repeticiones"
+                        TargetUnit.SECONDS -> "Tiempo"
+                        TargetUnit.METERS -> "Distancia"
+                    },
+                    if (item.unit == TargetUnit.REPS) "$reps" else "$reps ${item.unit.short}",
                     Modifier.weight(1f),
                 ) { reps = (reps + it * repStep).coerceIn(1, 600) }
             }

@@ -3,6 +3,7 @@ package com.fuerza.app.di
 import android.content.Context
 import androidx.room.Room
 import com.fuerza.app.data.FuerzaDatabase
+import com.fuerza.app.data.MIGRATION_1_2
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,5 +17,5 @@ object DataModule {
     @Provides
     @Singleton
     fun database(@ApplicationContext context: Context): FuerzaDatabase =
-        Room.databaseBuilder(context, FuerzaDatabase::class.java, "fuerza.db").build()
+        Room.databaseBuilder(context, FuerzaDatabase::class.java, "fuerza.db").addMigrations(MIGRATION_1_2).build()
 }

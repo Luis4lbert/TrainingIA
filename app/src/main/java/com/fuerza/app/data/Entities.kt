@@ -1,5 +1,6 @@
 package com.fuerza.app.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -43,7 +44,11 @@ data class RoutineExerciseEntity(
     val targetMin: Int,
     val targetMax: Int,
     val unit: TargetUnit,
+    /** 0 = el plan no indica descanso. */
     val restSeconds: Int,
+    @ColumnInfo(defaultValue = "0") val restMaxSeconds: Int = 0,
+    @ColumnInfo(defaultValue = "0") val perSide: Boolean = false,
+    @ColumnInfo(defaultValue = "") val note: String = "",
 )
 
 /** finishedAt nulo = entrenamiento en curso. Ciclo y semana se copian para el historial. */

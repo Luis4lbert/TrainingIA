@@ -99,7 +99,7 @@ private fun DayCard(day: WorkoutDay, state: HomeState, onStart: (Long) -> Unit) 
         Row(Modifier.padding(16.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 if (highlighted) {
-                    Text(if (inProgress) "En curso" else "Te toca hoy", style = MaterialTheme.typography.labelLarge)
+                    Text(if (inProgress) "En curso" else "Sigue este", style = MaterialTheme.typography.labelLarge)
                 }
                 Text(day.name, style = MaterialTheme.typography.titleLarge)
                 Text("${day.focus} · ${day.exerciseCount} ejercicios", style = MaterialTheme.typography.bodyMedium)

@@ -12,7 +12,7 @@ data class Exercise(
     val steps: List<String>,
 )
 
-enum class TargetUnit(val short: String) { REPS("reps"), SECONDS("s") }
+enum class TargetUnit(val short: String) { REPS("reps"), SECONDS("s"), METERS("m") }
 
 data class WorkoutDay(
     val id: Long,
@@ -30,14 +30,22 @@ data class SessionExercise(
     val targetMin: Int,
     val targetMax: Int,
     val unit: TargetUnit,
+    val perSide: Boolean,
     val restSeconds: Int,
+    val restMaxSeconds: Int,
+    val note: String,
     val doneSets: Set<Int>,
     val lastWeightKg: Double?,
     val lastReps: Int?,
 ) {
     val isDone: Boolean get() = doneSets.size >= sets
     val targetText: String
-        get() = if (targetMin == targetMax) "$targetMin ${unit.short}" else "$targetMin-$targetMax ${unit.short}"
+        get() = "${range(targetMin, targetMax)} ${unit.short}" + if (perSide) " por lado" else ""
+
+    /** Nulo cuando el plan no indica descanso. */
+    val restText: String? get() = if (restSeconds > 0) "${range(restSeconds, restMaxSeconds)} s" else null
+
+    private fun range(min: Int, max: Int) = if (max <= min) "$min" else "$min-$max"
 }
 
 data class Session(

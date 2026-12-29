@@ -23,8 +23,14 @@ data class HistoryRow(
 
 @Dao
 interface WorkoutDao {
-    @Query("SELECT COUNT(*) FROM routine")
-    suspend fun routineCount(): Int
+    @Query("SELECT COUNT(*) FROM routine WHERE name = :name")
+    suspend fun routineCount(name: String): Int
+
+    @Query("UPDATE routine SET active = 0")
+    suspend fun deactivateRoutines()
+
+    @Query("SELECT COUNT(*) FROM set_log WHERE sessionId = :sessionId")
+    suspend fun setCount(sessionId: Long): Int
 
     @Insert suspend fun insertRoutine(routine: RoutineEntity): Long
     @Insert suspend fun insertDay(day: WorkoutDayEntity): Long

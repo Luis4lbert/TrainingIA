@@ -49,11 +49,16 @@ class WorkoutRepository @Inject constructor(
     suspend fun savePhase(phase: RunningPhase) =
         dao.savePhase(RunningPhaseEntity(cycle = phase.cycle, week = phase.week))
 
-    /** Carga la rutina de ejemplo solo si la base está vacía. */
+    /** Carga [initialRoutine] una sola vez. Reemplaza a la rutina activa y conserva su historial. */
     suspend fun ensureSeeded() = db.withTransaction {
-        if (dao.routineCount() > 0) return@withTransaction
-        val routineId = dao.insertRoutine(RoutineEntity(name = "Rutina de ejemplo", createdAt = now(), active = true))
-        sampleRoutine.forEachIndexed { dayIndex, day ->
+        if (dao.routineCount(initialRoutine.name) > 0) return@withTransaction
+        // Un entrenamiento en curso de la rutina anterior ya no se podría retomar.
+        dao.openSessionNow()?.let {
+            if (dao.setCount(it.id) > 0) dao.finishSession(it.id, now()) else dao.discardSession(it.id)
+        }
+        dao.deactivateRoutines()
+        val routineId = dao.insertRoutine(RoutineEntity(name = initialRoutine.name, createdAt = now(), active = true))
+        initialRoutine.days.forEachIndexed { dayIndex, day ->
             val dayId = dao.insertDay(
                 WorkoutDayEntity(routineId = routineId, position = dayIndex, name = day.name, focus = day.focus),
             )
@@ -61,7 +66,9 @@ class WorkoutRepository @Inject constructor(
                 day.items.mapIndexed { index, item ->
                     RoutineExerciseEntity(
                         dayId = dayId, position = index, exerciseId = item.exerciseId, sets = item.sets,
-                        targetMin = item.min, targetMax = item.max, unit = item.unit, restSeconds = item.rest,
+                        targetMin = item.target.first, targetMax = item.target.last, unit = item.unit,
+                        restSeconds = item.rest?.first ?: 0, restMaxSeconds = item.rest?.last ?: 0,
+                        perSide = item.perSide, note = item.note,
                     )
                 },
             )
@@ -102,7 +109,10 @@ class WorkoutRepository @Inject constructor(
                                 targetMin = item.targetMin,
                                 targetMax = item.targetMax,
                                 unit = item.unit,
+                                perSide = item.perSide,
                                 restSeconds = item.restSeconds,
+                                restMaxSeconds = item.restMaxSeconds,
+                                note = item.note,
                                 doneSets = doneByExercise[item.id].orEmpty().toSet(),
                                 lastWeightKg = last?.weightKg,
                                 lastReps = last?.reps,

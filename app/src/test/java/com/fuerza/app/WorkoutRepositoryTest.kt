@@ -8,7 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fuerza.app.data.ExerciseCatalog
 import com.fuerza.app.data.FuerzaDatabase
 import com.fuerza.app.data.WorkoutRepository
-import com.fuerza.app.data.sampleRoutine
+import com.fuerza.app.data.initialRoutine
 import com.fuerza.app.domain.RunCycle
 import com.fuerza.app.domain.RunningPhase
 import com.fuerza.app.domain.WeekType
@@ -41,18 +41,18 @@ class WorkoutRepositoryTest {
     fun tearDown() = db.close()
 
     @Test
-    fun `la rutina de ejemplo se carga una sola vez`() = runBlocking {
+    fun `la rutina inicial se carga una sola vez`() = runBlocking {
         repository.ensureSeeded()
-        assertEquals(sampleRoutine.map { it.name }, repository.days.first().map { it.name })
+        assertEquals(initialRoutine.days.map { it.name }, repository.days.first().map { it.name })
     }
 
     @Test
     fun `cada ejercicio de la rutina tiene ficha e ilustracion`() {
         val catalog = ExerciseCatalog(context)
-        sampleRoutine.flatMap { it.items }.forEach { item ->
+        initialRoutine.days.flatMap { it.items }.forEach { item ->
             assertTrue(catalog.require(item.exerciseId).steps.isNotEmpty())
             val frames = context.assets.open("art/${item.exerciseId}.txt").bufferedReader().readLines()
-            assertEquals(2, frames.count { it.startsWith("M") })
+            assertEquals(2, frames.count { it.startsWith("M", ignoreCase = true) })
         }
     }
 

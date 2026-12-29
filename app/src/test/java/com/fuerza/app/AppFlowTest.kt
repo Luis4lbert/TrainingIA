@@ -34,14 +34,14 @@ class AppFlowTest {
 
     @Test
     fun `flujo completo de un entrenamiento`() {
-        rule.waitUntilAtLeastOneExists(hasText("Te toca hoy"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasText("Sigue este"), 10_000)
         shot("1-hoy")
         rule.onAllNodesWithText("Empezar").onFirst().performClick()
 
-        rule.waitUntilAtLeastOneExists(hasText("0 de 15 series"), 10_000)
-        rule.onNodeWithContentDescription("Completar Sentadilla goblet").performClick()
-        rule.waitUntilAtLeastOneExists(hasText("3 de 15 series"), 10_000)
-        rule.onNodeWithContentDescription("Completar Sentadilla goblet").assertIsOn()
+        rule.waitUntilAtLeastOneExists(hasText("0 de 13 series"), 10_000)
+        rule.onNodeWithContentDescription("Completar Leg press").performClick()
+        rule.waitUntilAtLeastOneExists(hasText("3 de 13 series"), 10_000)
+        rule.onNodeWithContentDescription("Completar Leg press").assertIsOn()
         rule.waitForIdle()
         Thread.sleep(500) // Los dibujos se leen en segundo plano.
         shot("2-entrenamiento")
@@ -57,7 +57,7 @@ class AppFlowTest {
         rule.mainClock.advanceTimeBy(1_000)
         rule.mainClock.autoAdvance = true
 
-        rule.waitUntilAtLeastOneExists(hasContentDescription("Completar Sentadilla goblet"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasContentDescription("Completar Leg press"), 10_000)
         rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Terminar entrenamiento"))
         rule.onNodeWithText("Terminar entrenamiento").performClick()
         rule.onNodeWithText("Guardar y terminar").performClick()
